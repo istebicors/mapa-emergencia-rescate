@@ -15,6 +15,7 @@ import {
 } from "./handlers";
 import { MissingClusterLayer } from "./ClusterLayer";
 import { ReportMarker } from "./ReportMarker";
+import WeatherLayer from "./WeatherLayer";
 import type { MapViewProps } from "./types";
 
 export type { MapBounds, MapViewProps } from "./types";
@@ -35,6 +36,8 @@ function MapViewInner({
 	zoom,
 	fitRequest = null,
 	showEdificios = false,
+	showRain = false,
+	showClouds = false,
 }: MapViewProps) {
 	const markerRefs = useRef<Map<string, L.Marker>>(new Map());
 	const getMarker = useCallback((id: string) => markerRefs.current.get(id), []);
@@ -60,6 +63,9 @@ function MapViewInner({
 			<EscClosePopup />
 
 			{showEdificios && <EdificiosAfectadosLayer />}
+			{(showRain || showClouds) && (
+				<WeatherLayer showRain={showRain} showClouds={showClouds} />
+			)}
 			<BoundsHandler onBoundsChange={onBoundsChange} />
 			<ClickHandler onPick={onPick} />
 

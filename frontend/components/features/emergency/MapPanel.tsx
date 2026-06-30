@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import type { EmergencyReport, ReportType } from "@/lib/types";
 import type { MissingMapMarker } from "@/hooks/missing";
@@ -74,6 +75,8 @@ export default function MapPanel({
   onShare,
   onStartReport,
 }: MapPanelProps) {
+  const [showRain, setShowRain] = useState(false);
+  const [showClouds, setShowClouds] = useState(false);
   return (
     <div
       className={`map-shell e-leaflet-wrap relative h-full min-h-[360px] w-full overflow-hidden md:min-h-[720px] ${
@@ -107,6 +110,8 @@ export default function MapPanel({
           zoom={12}
           fitRequest={fitRequest}
           showEdificios={showEdificios}
+          showRain={showRain}
+          showClouds={showClouds}
         />
       </ErrorBoundary>
 
@@ -122,6 +127,35 @@ export default function MapPanel({
             onChipClick={onChipClick}
           />
         </div>
+      </div>
+
+      <div className="map-overlay pointer-events-auto absolute right-3 top-20 z-[1000] flex flex-col gap-1.5 rounded-lg bg-white/95 p-1.5 shadow-lg ring-1 ring-black/5 backdrop-blur">
+        <button
+          type="button"
+          onClick={() => setShowRain((v) => !v)}
+          aria-pressed={showRain}
+          aria-label="Mostrar lluvia en el mapa"
+          title="Radar de lluvia (RainViewer)"
+          className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${
+            showRain ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-100"
+          }`}
+        >
+          <span aria-hidden>🌧️</span>
+          <span>Lluvia</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowClouds((v) => !v)}
+          aria-pressed={showClouds}
+          aria-label="Mostrar nubes en el mapa"
+          title="Nubes globales (EUMETSAT)"
+          className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${
+            showClouds ? "bg-slate-600 text-white" : "text-slate-600 hover:bg-slate-100"
+          }`}
+        >
+          <span aria-hidden>☁️</span>
+          <span>Nubes</span>
+        </button>
       </div>
 
       {/* Modo "elegir en el mapa": atenúa el mapa y muestra una instrucción
